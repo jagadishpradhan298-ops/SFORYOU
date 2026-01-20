@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jagadish ❤️ Stiti</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(to bottom, #ffb6c1, #ffe4e9);
+    overflow:hidden;
+}
+
+.page{
+    display:none;
+    height:100vh;
+    width:100%;
+    padding:40px 25px;
+    text-align:center;
+    color:#8b0033;
+}
+
+.page.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+h1{font-size:36px;margin-bottom:20px;}
+h2{font-size:28px;margin-bottom:15px;}
+p{font-size:22px;line-height:1.6;}
+
+button{
+    margin-top:30px;
+    padding:14px 38px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+.next{background:#ff4d6d;color:white;}
+.yes{background:#ff1e56;color:white;}
+.no{background:#999;color:white;margin-left:10px;}
+
+/* floating hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:26px;
+    animation:float 5s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/27/audio_9dcd4d1a56.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 0 : DO YOU LOVE ME -->
+<div class="page active">
+    <h2>🥺 Question</h2>
+    <p>
+        Stiti… 💖<br>
+        Do you love me? 🥹
+    </p>
+    <button class="yes" onclick="loveYes()">YES ❤️</button>
+    <button class="no" onclick="loveNo()">NO 💔</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page">
+    <h1>💖 Stiti 💖</h1>
+    <p>Hi Stiti 🥰<br>This page is only for you 💕</p>
+    <button class="next" onclick="next()">Next 💗</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <h2>🌸 Hello</h2>
+    <p>
+        Jab tum ye page dekhti ho,<br>
+        mera dil thoda aur smile karta hai 💓
+    </p>
+    <button class="next" onclick="next()">Next 🌸</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+    <h2>✨ Truth</h2>
+    <p>
+        Pasand ban kar aaye the,<br>
+        dheere-dheere meri duniya ban gaye 💖
+    </p>
+    <button class="next" onclick="next()">Next ✨</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+    <h2>💞 Shayari</h2>
+    <p>
+        Abhi door hai tu, par sapno mein paas hai,<br>
+        Meri duniya ka sabse pyara raaz hai. ❤️
+    </p>
+    <button class="next" onclick="next()">Next 💞</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+    <h2>🌍 Feelings</h2>
+    <p>
+        I love you 💕<br>
+        Truly & honestly ❤️
+    </p>
+    <button class="next" onclick="next()">Next 🌍</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+    <h2>🌈 Dream</h2>
+    <p>
+        Tumhare saath hasi 😄<br>
+        Thodi nok-jhok 🙈<br>
+        Simple sa future 💍
+    </p>
+    <button class="next" onclick="next()">Next 🌈</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page">
+    <h2>💖 Care</h2>
+    <p>
+        Main tumhe hamesha respect dunga ❤️<br>
+        Aur hamesha tumhara saath 💕
+    </p>
+    <button class="next" onclick="next()">Next 💖</button>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page">
+    <h2>🤍 Promise</h2>
+    <p>
+        Tum udaas hogi,<br>
+        main tumhari smile banunga 🥰
+    </p>
+    <button class="next" onclick="next()">Next 🤍</button>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page">
+    <h2>💍 Question</h2>
+    <p>
+        Stiti…<br>
+        Will you be my forever? 💖
+    </p>
+    <button class="next" onclick="next()">Next 💍</button>
+</div>
+
+<!-- PAGE 10 -->
+<div class="page">
+    <h2>💖 Final</h2>
+    <p>Will you choose me? 🥺💍</p>
+    <button class="yes" onclick="yes()">YES 🥰</button>
+    <button class="no" onclick="noFinal()">NO 🙈</button>
+</div>
+
+<script>
+let pages = document.querySelectorAll(".page");
+let i = 0;
+let musicPlayed = false;
+
+function next(){
+    if(!musicPlayed){
+        document.getElementById("bgMusic").play();
+        musicPlayed = true;
+    }
+    if(i < pages.length - 1){
+        pages[i].classList.remove("active");
+        i++;
+        pages[i].classList.add("active");
+    }
+}
+
+function loveYes(){
+    next();
+}
+
+function loveNo(){
+    alert(
+        "Please ek baar soch lo na 🥺💖\n\n" +
+        "Main tumse bohot pyar karta hoon ❤️\n" +
+        "Dil se… sach mein 💕"
+    );
+}
+
+function yes(){
+    document.body.innerHTML = `
+        <div class="page active">
+            <h1>😭💖 SHE SAID YES 💍</h1>
+            <p>I love you forever Stiti ❤️<br>— Jagadish</p>
+        </div>`;
+    celebrate();
+}
+
+function noFinal(){
+    alert("Please thoda aur soch lo 🥺💖");
+}
+
+function celebrate(){
+    setInterval(()=>{
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "💖";
+        h.style.left = Math.random()*100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    },300);
+}
+</script>
+
+</body>
+</html>
